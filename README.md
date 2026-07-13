@@ -56,13 +56,11 @@ Data spasial yang ditampilkan dapat mencakup:
 
 Fasilitas pendidikan yang dapat ditampilkan dan dianalisis dalam aplikasi meliputi:
 
-* Pendidikan Anak Usia Dini;
-* Taman Kanak-Kanak;
+
+
 * Sekolah Dasar;
 * Sekolah Menengah Pertama;
 * Sekolah Menengah Atas;
-* Sekolah Menengah Kejuruan;
-* Fasilitas pendidikan lainnya.
 
 ---
 
@@ -70,15 +68,9 @@ Fasilitas pendidikan yang dapat ditampilkan dan dianalisis dalam aplikasi melipu
 
 Fasilitas kesehatan yang dapat ditampilkan dan dianalisis meliputi:
 
-* Rumah sakit;
 * Puskesmas;
 * Puskesmas pembantu;
-* Klinik;
-* Pos kesehatan;
 * Posyandu;
-* Apotek;
-* Fasilitas pelayanan kesehatan lainnya.
-
 ---
 
 ## 🔍 Metode Analisis Spasial
@@ -94,22 +86,6 @@ Analisis ini digunakan untuk:
 * Mengidentifikasi wilayah yang berada di luar jangkauan;
 * Membandingkan cakupan pelayanan antarjenis fasilitas.
 
-Secara umum, buffer membentuk wilayah dengan jarak tertentu dari suatu objek spasial.
-
-[
-B_i = {x \mid d(x,F_i) \leq r}
-]
-
-Keterangan:
-
-* (B_i) = zona buffer fasilitas ke-i;
-* (x) = lokasi yang dianalisis;
-* (F_i) = lokasi fasilitas;
-* (d) = jarak antara lokasi dan fasilitas;
-* (r) = radius pelayanan.
-
-Radius buffer dapat disesuaikan berdasarkan jenis fasilitas, standar pelayanan, atau kebutuhan analisis.
-
 ### 2. Analisis Isochrone
 
 Analisis isochrone digunakan untuk menggambarkan wilayah yang dapat dicapai dari suatu fasilitas dalam batas waktu tempuh tertentu melalui jaringan jalan.
@@ -122,27 +98,6 @@ Berbeda dengan buffer yang menggunakan jarak lurus, analisis isochrone mempertim
 * Moda transportasi;
 * Hambatan perjalanan;
 * Estimasi waktu tempuh.
-
-Isochrone dapat ditampilkan dalam beberapa kelas waktu tempuh, misalnya:
-
-* 0–5 menit;
-* 5–10 menit;
-* 10–15 menit;
-* 15–30 menit;
-* Lebih dari 30 menit.
-
-Perhitungan waktu tempuh secara sederhana dirumuskan sebagai berikut:
-
-[
-t = \frac{d}{v}
-]
-
-Keterangan:
-
-* (t) = waktu tempuh;
-* (d) = jarak perjalanan melalui jaringan jalan;
-* (v) = kecepatan perjalanan.
-
 ---
 
 ## ✨ Fitur Utama
@@ -175,8 +130,6 @@ MutingMapExplorer menyediakan beberapa fitur utama sebagai berikut:
 * Pencarian fasilitas berdasarkan nama;
 * Filter berdasarkan jenis fasilitas;
 * Filter berdasarkan wilayah administrasi;
-* Filter berdasarkan kategori pelayanan;
-* Filter berdasarkan kelas jarak atau waktu tempuh.
 
 ### Informasi Fasilitas
 
@@ -232,376 +185,12 @@ MutingMapExplorer dapat digunakan oleh:
 * Peneliti;
 * Akademisi;
 * Masyarakat umum.
-
----
-
-## 🛠️ Teknologi yang Digunakan
-
-Aplikasi ini dikembangkan menggunakan beberapa teknologi, antara lain:
-
-| Komponen                      | Teknologi                             |
-| ----------------------------- | ------------------------------------- |
-| Framework aplikasi            | Laravel                               |
-| Bahasa pemrograman            | PHP dan JavaScript                    |
-| Antarmuka                     | HTML, CSS, dan Blade Template         |
-| Basis data                    | MySQL atau PostgreSQL                 |
-| Basis data spasial            | PostGIS apabila digunakan             |
-| Library peta                  | Leaflet atau library peta web lainnya |
-| Format data spasial           | GeoJSON                               |
-| Analisis spasial              | Buffer dan Isochrone                  |
-| Manajemen dependensi PHP      | Composer                              |
-| Manajemen dependensi frontend | NPM                                   |
-| Version control               | Git dan GitHub                        |
-
-> Teknologi pada tabel dapat disesuaikan kembali dengan konfigurasi aktual proyek.
-
----
-
-## 🗂️ Struktur Data
-
-Data utama yang digunakan dalam aplikasi meliputi:
-
-### Data Spasial
-
-* Batas administrasi;
-* Batas Kawasan Transmigrasi Muting;
-* Jaringan jalan;
-* Titik fasilitas pendidikan;
-* Titik fasilitas kesehatan;
-* Lokasi permukiman;
-* Hasil analisis buffer;
-* Hasil analisis isochrone.
-
-### Data Atribut
-
-* Nama fasilitas;
-* Jenis fasilitas;
-* Alamat;
-* Koordinat;
-* Status fasilitas;
-* Kapasitas pelayanan;
-* Kondisi bangunan;
-* Wilayah administrasi;
-* Informasi pendukung lainnya.
-
----
-
-## 🔄 Alur Kerja Sistem
-
-Alur kerja MutingMapExplorer secara umum adalah:
-
-1. Data fasilitas pendidikan dan kesehatan dikumpulkan.
-2. Data lokasi diperiksa dan dikonversi menjadi data spasial.
-3. Data jaringan jalan disiapkan untuk analisis aksesibilitas.
-4. Analisis buffer dilakukan berdasarkan radius pelayanan.
-5. Analisis isochrone dilakukan berdasarkan jaringan jalan dan waktu tempuh.
-6. Hasil analisis disimpan dalam basis data.
-7. Data dan hasil analisis ditampilkan melalui WebGIS.
-8. Pengguna melakukan pencarian, filter, dan eksplorasi peta.
-9. Informasi digunakan sebagai bahan evaluasi dan perencanaan wilayah.
-
----
-
-## ⚙️ Instalasi
-
-### 1. Persyaratan Sistem
-
-Pastikan perangkat telah memiliki:
-
-* PHP;
-* Composer;
-* MySQL atau PostgreSQL;
-* Node.js;
-* NPM;
-* Git;
-* Web server seperti Apache atau Nginx.
-
-### 2. Clone Repository
-
-```bash
-git clone https://github.com/username/laravel-muting.git
-```
-
-Masuk ke direktori proyek:
-
-```bash
-cd laravel-muting
-```
-
-### 3. Instal Dependensi Laravel
-
-```bash
-composer install
-```
-
-### 4. Instal Dependensi Frontend
-
-```bash
-npm install
-```
-
-### 5. Konfigurasi Environment
-
-Salin file `.env.example` menjadi `.env`:
-
-```bash
-cp .env.example .env
-```
-
-Untuk Windows Command Prompt dapat menggunakan:
-
-```bash
-copy .env.example .env
-```
-
-Kemudian buat application key:
-
-```bash
-php artisan key:generate
-```
-
-### 6. Konfigurasi Database
-
-Buka file `.env`, kemudian sesuaikan bagian berikut:
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=muting_map_explorer
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-Buat database dengan nama:
-
-```text
-muting_map_explorer
-```
-
-### 7. Jalankan Migrasi Database
-
-```bash
-php artisan migrate
-```
-
-Apabila proyek memiliki seeder, jalankan:
-
-```bash
-php artisan db:seed
-```
-
-Atau jalankan migrasi dan seeder secara bersamaan:
-
-```bash
-php artisan migrate --seed
-```
-
-### 8. Buat Storage Link
-
-```bash
-php artisan storage:link
-```
-
-### 9. Kompilasi Aset Frontend
-
-Untuk mode pengembangan:
-
-```bash
-npm run dev
-```
-
-Untuk mode produksi:
-
-```bash
-npm run build
-```
-
-### 10. Jalankan Aplikasi
-
-```bash
-php artisan serve
-```
-
-Aplikasi dapat diakses melalui:
-
-```text
-http://127.0.0.1:8000
-```
-
----
-
-## 🗺️ Penggunaan Aplikasi
-
-1. Buka halaman utama MutingMapExplorer.
-2. Pilih menu peta untuk melihat informasi spasial.
-3. Aktifkan layer yang ingin ditampilkan.
-4. Gunakan filter untuk memilih jenis fasilitas.
-5. Klik simbol fasilitas untuk melihat informasi detail.
-6. Aktifkan layer buffer untuk melihat jangkauan berdasarkan jarak.
-7. Aktifkan layer isochrone untuk melihat jangkauan berdasarkan waktu tempuh.
-8. Bandingkan wilayah yang telah terlayani dan belum terlayani.
-9. Gunakan dashboard untuk melihat ringkasan statistik aksesibilitas.
-
----
-
-## 📊 Keluaran Sistem
-
-MutingMapExplorer menghasilkan beberapa bentuk informasi, yaitu:
-
-* Peta persebaran fasilitas pendidikan;
-* Peta persebaran fasilitas kesehatan;
-* Peta jangkauan buffer fasilitas;
-* Peta jangkauan isochrone;
-* Informasi wilayah terlayani;
-* Informasi wilayah belum terlayani;
-* Statistik jumlah fasilitas;
-* Statistik cakupan pelayanan;
-* Grafik aksesibilitas;
-* Informasi detail setiap fasilitas.
-
----
-
-## 🔐 Hak Akses Pengguna
-
-Sistem dapat memiliki beberapa jenis pengguna:
-
-### Administrator
-
-Administrator memiliki akses untuk:
-
-* Mengelola pengguna;
-* Mengelola data fasilitas;
-* Mengelola data spasial;
-* Mengelola layer peta;
-* Mengubah informasi fasilitas;
-* Menambah dan menghapus data;
-* Melihat seluruh data sistem.
-
-### Operator
-
-Operator memiliki akses untuk:
-
-* Menambah data fasilitas;
-* Memperbarui data fasilitas;
-* Mengunggah data pendukung;
-* Memeriksa data spasial;
-* Melihat hasil analisis.
-
-### Pengguna Umum
-
-Pengguna umum dapat:
-
-* Membuka peta;
-* Melihat persebaran fasilitas;
-* Mengaktifkan layer;
-* Melakukan pencarian;
-* Menggunakan filter;
-* Melihat hasil buffer dan isochrone;
-* Membaca informasi fasilitas.
-
----
-
-## 📌 Manfaat Sistem
-
-MutingMapExplorer dapat memberikan manfaat sebagai berikut:
-
-1. Mempermudah akses terhadap informasi fasilitas pendidikan dan kesehatan.
-2. Memberikan gambaran kondisi pelayanan dasar secara spasial.
-3. Membantu mengidentifikasi kesenjangan aksesibilitas antarwilayah.
-4. Mendukung penentuan prioritas pembangunan fasilitas.
-5. Membantu evaluasi jaringan jalan menuju fasilitas pelayanan dasar.
-6. Menjadi media pendukung pengambilan keputusan berbasis data spasial.
-7. Meningkatkan transparansi informasi pembangunan kawasan transmigrasi.
-
----
-
-## ⚠️ Batasan Sistem
-
-Beberapa batasan yang perlu diperhatikan antara lain:
-
-* Ketepatan hasil analisis bergantung pada kualitas data lokasi fasilitas.
-* Hasil isochrone dipengaruhi oleh kelengkapan dan konektivitas jaringan jalan.
-* Estimasi waktu tempuh dapat berbeda dengan kondisi perjalanan sebenarnya.
-* Perubahan kondisi jalan belum tentu diperbarui secara waktu nyata.
-* Radius buffer harus disesuaikan dengan standar pelayanan yang digunakan.
-* Informasi fasilitas perlu diperbarui secara berkala.
-* Analisis belum secara otomatis menggambarkan kapasitas dan kualitas pelayanan fasilitas.
-
----
-
-## 🚀 Pengembangan Selanjutnya
-
-Pengembangan MutingMapExplorer selanjutnya dapat mencakup:
-
-* Integrasi data kependudukan;
-* Analisis jumlah penduduk yang terlayani;
-* Analisis rute terpendek menuju fasilitas;
-* Analisis lokasi optimal fasilitas baru;
-* Penambahan informasi kondisi jalan;
-* Penambahan pilihan moda transportasi;
-* Integrasi data waktu nyata;
-* Fitur pengaduan masyarakat;
-* Fitur ekspor peta dan laporan;
-* Tampilan responsif untuk perangkat seluler;
-* Pengembangan Progressive Web Application;
-* Integrasi dengan layanan routing atau OpenStreetMap;
-* Pengembangan API data spasial;
-* Analisis perbandingan aksesibilitas antarwilayah.
-
----
-
-## 🤝 Kontribusi
-
-Kontribusi terhadap pengembangan MutingMapExplorer dapat dilakukan dengan langkah berikut:
-
-1. Fork repository ini.
-2. Buat branch fitur baru.
-
-```bash
-git checkout -b fitur-baru
-```
-
-3. Commit perubahan.
-
-```bash
-git commit -m "Menambahkan fitur baru"
-```
-
-4. Push ke branch.
-
-```bash
-git push origin fitur-baru
-```
-
-5. Buat Pull Request melalui GitHub.
-
----
-
-## 🐛 Pelaporan Masalah
-
-Apabila menemukan kesalahan sistem, data yang tidak sesuai, atau fitur yang tidak berjalan, silakan membuat laporan melalui menu **Issues** pada repository.
-
-Laporan sebaiknya mencantumkan:
-
-* Deskripsi masalah;
-* Langkah untuk menghasilkan masalah;
-* Tangkapan layar;
-* Perangkat dan browser yang digunakan;
-* Pesan kesalahan yang muncul;
-* Saran perbaikan apabila tersedia.
-
----
-
-## 📄 Lisensi
-
-Proyek ini dikembangkan untuk keperluan penelitian, pendidikan, dan pengembangan sistem informasi geografis.
-
-Penggunaan, modifikasi, dan distribusi aplikasi harus menyesuaikan lisensi yang tercantum dalam repository serta mencantumkan sumber pengembangan apabila digunakan dalam penelitian atau publikasi.
-
 ---
 
 ## 👨‍💻 Pengembang
+
+Harits Nuraga Padika
+22/494436/SV/20823
 
 **MutingMapExplorer**
 WebGIS Aksesibilitas Kawasan Transmigrasi Muting
