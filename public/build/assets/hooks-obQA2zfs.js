@@ -1,0 +1,1 @@
+import{c as e,p as t}from"./app-DhqClXm6.js";import{u as n}from"./leaflet-CprPeBun.js";var r=t(e(),1);function i(){return n().map}function a(e){let t=i();return(0,r.useEffect)(function(){return t.on(e),function(){t.off(e)}},[t,e]),t}export{a as n,i as t};
